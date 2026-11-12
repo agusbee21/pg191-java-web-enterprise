@@ -1,0 +1,10 @@
+$ java -version
+openjdk version "17.0.9" 2023-10-17
+OpenJDK Runtime Environment Temurin-17.0.9+9 (build 17.0.9+9)
+OpenJDK 64-Bit Server VM Temurin-17.0.9+9 (build 17.0.9+9, mixed mode)
+
+$ javac -version
+javac 17.0.9
+
+$ echo $JAVA_HOME
+/Users/agusbudihartoyo/.sdkman/candidates/java/current

@@ -1,0 +1,5 @@
+$ mysql --version
+mysql  Ver 26.10.0 for macos26.6 on arm64 (Homebrew)
+
+$ brew services list | grep -i mysql
+mysql             started         agusbudihartoyo ~/Library/LaunchAgents/sh.brew.mysql.plist

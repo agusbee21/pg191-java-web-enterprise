@@ -13,6 +13,7 @@ Repository tugas mata kuliah **Pemrograman Java Web dan Enterprise (PG191, 3 SKS
 | Pertemuan | Topik | Folder |
 |-----------|-------|--------|
 | 01 | Pengenalan Java Web Programming dan Enterprise | `pertemuan-01-catalog-produk/` |
+| 02 | Konsep Frontend dan Backend | `pertemuan-02-konsep-frontend-backend/` |
 | 03 | Pengenalan Spring Framework | `pertemuan-03-spring-framework/` |
 
 ## Menjalankan Project

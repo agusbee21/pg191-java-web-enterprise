@@ -1,0 +1,5 @@
+IDE terpasang:
+/Applications/IntelliJ IDEA CE.app
+
+Versi:
+2025.2.5

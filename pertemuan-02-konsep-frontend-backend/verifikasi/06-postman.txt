@@ -1,0 +1,5 @@
+Aplikasi terpasang:
+/Applications/Postman.app
+
+Versi:
+12.26.4

@@ -1,0 +1,8 @@
+Aplikasi terpasang:
+/Applications/DBeaver.app
+
+Versi:
+26.2.4
+
+$ which dbeaver
+/opt/homebrew/bin/dbeaver

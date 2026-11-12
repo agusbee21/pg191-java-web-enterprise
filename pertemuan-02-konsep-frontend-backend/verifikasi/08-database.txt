@@ -1,0 +1,8 @@
+Database SQLite: db/sample.db
+$ sqlite3 db/sample.db 'SELECT * FROM produk;'
+
+id  nama                   harga      stok
+--  ---------------------  ---------  ----
+1   Mouse Wireless Silent  175000.0   12  
+2   Keyboard Mechanical    450000.0   8   
+3   Monitor 24 inci        1500000.0  5   
