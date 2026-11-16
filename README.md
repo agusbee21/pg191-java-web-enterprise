@@ -15,6 +15,7 @@ Repository tugas mata kuliah **Pemrograman Java Web dan Enterprise (PG191, 3 SKS
 | 01 | Pengenalan Java Web Programming dan Enterprise | `pertemuan-01-catalog-produk/` |
 | 02 | Konsep Frontend dan Backend | `pertemuan-02-konsep-frontend-backend/` |
 | 03 | Pengenalan Spring Framework | `pertemuan-03-spring-framework/` |
+| 04 | Framework ORM (JDBC, JDBC Template, MyBatis, JPA/Hibernate) | `pertemuan-04-framework-orm/` |
 
 ## Menjalankan Project
 
@@ -35,6 +36,16 @@ mvn spring-boot:run
 ```
 
 Akses `http://localhost:9090/hello`.
+
+### Pertemuan 04 — Framework ORM (JDK 17)
+
+```bash
+cd pertemuan-04-framework-orm
+mvn clean package
+mvn spring-boot:run
+```
+
+Akses `http://localhost:9091/users/jpa/1`. Database memakai H2 in-memory, tanpa perlu MySQL. Detail tugas dan hasil uji ada di `pertemuan-04-framework-orm/README.md`.
 
 ## Catatan
 

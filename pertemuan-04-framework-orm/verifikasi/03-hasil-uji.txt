@@ -1,0 +1,32 @@
+============================================================
+ HASIL UJI ENDPOINT - Pertemuan 04 Framework ORM
+ Aplikasi berjalan di http://localhost:9091
+============================================================
+
+1) GET /users/jdbc/1  (JDBC Manual)
+{"id":1,"username":"agus","email":"agus@budiluhur.ac.id","profile":null}
+
+2) GET /users/jdbc-template/1  (JDBC Template)
+{"id":1,"username":"agus","email":"agus@budiluhur.ac.id","profile":null}
+
+3) GET /users/jdbc-template/999  (Tugas 3 - fallback User Tidak Ditemukan)
+{"id":null,"username":"User Tidak Ditemukan","email":null,"profile":null}
+
+4) GET /users/mybatis/1  (MyBatis)
+{"id":1,"username":"agus","email":"agus@budiluhur.ac.id","profile":null}
+
+5) GET /users/mybatis/email/agus@budiluhur.ac.id  (Tugas 2 - findByEmail)
+{"id":1,"username":"agus","email":"agus@budiluhur.ac.id","profile":null}
+
+6) GET /users/jpa/1  (Tugas 4 - User + Profile via @OneToOne)
+{"id":1,"username":"agus","email":"agus@budiluhur.ac.id","profile":{"id":1,"alamat":"Jl. Budi Luhur No. 1, Jakarta","nomorTelepon":"081234567890"}}
+
+7) POST /users/jdbc  (Tugas 1 - simpan user baru via JDBC manual)
+{"id":3,"username":"citra","email":"citra@budiluhur.ac.id","profile":null}
+
+8) POST /users/jpa  (Tugas 1 & 4 - simpan user baru + profile via JPA)
+{"id":4,"username":"dewi","email":"dewi@budiluhur.ac.id","profile":{"id":3,"alamat":"Jl. Ciledug Raya No. 3, Jakarta","nomorTelepon":"081377788899"}}
+
+9) GET /users/jpa/4  (verifikasi user + profile hasil POST JPA)
+{"id":4,"username":"dewi","email":"dewi@budiluhur.ac.id","profile":{"id":3,"alamat":"Jl. Ciledug Raya No. 3, Jakarta","nomorTelepon":"081377788899"}}
+
