@@ -1,0 +1,33 @@
+============================================================
+ HASIL UJI RESTful API MAHASISWA - Pertemuan 05
+ Aplikasi berjalan di http://localhost:8090 (profil: h2)
+============================================================
+
+1) POST /mahasiswa/add  (tambah mahasiswa 1)
+{"responseCode":200,"responseMessage":"Success"}
+HTTP 200
+
+2) POST /mahasiswa/add  (tambah mahasiswa 2)
+{"responseCode":200,"responseMessage":"Success"}
+HTTP 200
+
+3) GET /mahasiswa/getAll  (tampil semua mahasiswa)
+{"status":{"responseCode":200,"responseMessage":"Success"},"mahasiswaList":[{"nim":"2311510420","nama":"Agus Budi Hartoyo","jurusan":"Teknik Informatika","jenisKelamin":"Laki-laki","alamat":"Jl. Budi Luhur No. 1, Jakarta"},{"nim":"2311510421","nama":"Budi Santoso","jurusan":"Sistem Informasi","jenisKelamin":"Laki-laki","alamat":"Jl. Sudirman No. 2, Jakarta"}]}
+HTTP 200
+
+4) GET /mahasiswa/getByNim/2311510420  (tampil berdasarkan NIM)
+{"status":{"responseCode":200,"responseMessage":"Success"},"mahasiswaList":[{"nim":"2311510420","nama":"Agus Budi Hartoyo","jurusan":"Teknik Informatika","jenisKelamin":"Laki-laki","alamat":"Jl. Budi Luhur No. 1, Jakarta"}]}
+HTTP 200
+
+5) GET /mahasiswa/getByNim/9999999999  (NIM tidak ditemukan -> 400)
+{"status":{"responseCode":400,"responseMessage":"Mahasiswa dengan NIM 9999999999 tidak ditemukan"},"mahasiswaList":[]}
+HTTP 400
+
+6) POST /mahasiswa/add  (NIM duplikat -> 400)
+{"responseCode":400,"responseMessage":"NIM 2311510420 sudah terdaftar"}
+HTTP 400
+
+7) POST /mahasiswa/add  (nama kosong / tidak valid -> 400)
+{"responseCode":400,"responseMessage":"Nama wajib diisi"}
+HTTP 400
+

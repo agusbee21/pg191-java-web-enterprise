@@ -16,6 +16,7 @@ Repository tugas mata kuliah **Pemrograman Java Web dan Enterprise (PG191, 3 SKS
 | 02 | Konsep Frontend dan Backend | `pertemuan-02-konsep-frontend-backend/` |
 | 03 | Pengenalan Spring Framework | `pertemuan-03-spring-framework/` |
 | 04 | Framework ORM (JDBC, JDBC Template, MyBatis, JPA/Hibernate) | `pertemuan-04-framework-orm/` |
+| 05 | Membuat Backend (RESTful API Ambil dan Simpan) | `pertemuan-05-membuat-backend/` |
 
 ## Menjalankan Project
 
@@ -46,6 +47,24 @@ mvn spring-boot:run
 ```
 
 Akses `http://localhost:9091/users/jpa/1`. Database memakai H2 in-memory, tanpa perlu MySQL. Detail tugas dan hasil uji ada di `pertemuan-04-framework-orm/README.md`.
+
+### Pertemuan 05 — RESTful API Mahasiswa (JDK 17)
+
+```bash
+cd pertemuan-05-membuat-backend
+
+# Opsi MySQL (set kredensial lewat environment variable)
+export MYSQL_USER=root
+export MYSQL_PASSWORD=password_anda
+export MYSQL_DB=pg191_mahasiswa
+mvn clean package
+mvn spring-boot:run
+
+# Opsi H2 in-memory (tanpa MySQL)
+mvn spring-boot:run -Dspring-boot.run.profiles=h2
+```
+
+Akses `http://localhost:8090/mahasiswa/getAll`. Detail endpoint dan hasil uji ada di `pertemuan-05-membuat-backend/README.md`.
 
 ## Catatan
 

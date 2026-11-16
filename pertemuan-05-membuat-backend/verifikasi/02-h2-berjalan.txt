@@ -1,0 +1,55 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-11-16T08:25:37.096+07:00  INFO 37894 --- [           main] c.test.mahasiswa.MahasiswaApplication    : Starting MahasiswaApplication v1.0-SNAPSHOT using Java 17.0.9 with PID 37894 (/Users/agusbudihartoyo/Projects/pg191-java-web-enterprise/pertemuan-05-membuat-backend/target/mahasiswa-1.0-SNAPSHOT.jar started by agusbudihartoyo in /Users/agusbudihartoyo/Projects/pg191-java-web-enterprise/pertemuan-05-membuat-backend)
+2026-11-16T08:25:37.105+07:00  INFO 37894 --- [           main] c.test.mahasiswa.MahasiswaApplication    : The following 1 profile is active: "h2"
+2026-11-16T08:25:38.369+07:00  INFO 37894 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-16T08:25:38.456+07:00  INFO 37894 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 73 ms. Found 1 JPA repository interface.
+2026-11-16T08:25:39.233+07:00  INFO 37894 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8090 (http)
+2026-11-16T08:25:39.252+07:00  INFO 37894 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-16T08:25:39.252+07:00  INFO 37894 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.40]
+2026-11-16T08:25:39.323+07:00  INFO 37894 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-16T08:25:39.324+07:00  INFO 37894 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2109 ms
+2026-11-16T08:25:39.581+07:00  INFO 37894 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-16T08:25:39.662+07:00  INFO 37894 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-11-16T08:25:39.714+07:00  INFO 37894 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-16T08:25:40.064+07:00  INFO 37894 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-16T08:25:40.102+07:00  INFO 37894 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-16T08:25:40.359+07:00  INFO 37894 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:mahasiswadb user=SA
+2026-11-16T08:25:40.361+07:00  INFO 37894 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-16T08:25:40.443+07:00  INFO 37894 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-16T08:25:42.231+07:00  INFO 37894 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists mahasiswa cascade 
+Hibernate: create table mahasiswa (alamat varchar(255) not null, jenis_kelamin varchar(255) not null, jurusan varchar(255) not null, nama varchar(255) not null, nim varchar(255) not null, primary key (nim))
+2026-11-16T08:25:42.300+07:00  INFO 37894 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-16T08:25:43.578+07:00  INFO 37894 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:mahasiswadb'
+2026-11-16T08:25:43.773+07:00  INFO 37894 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8090 (http) with context path '/'
+2026-11-16T08:25:43.814+07:00  INFO 37894 --- [           main] c.test.mahasiswa.MahasiswaApplication    : Started MahasiswaApplication in 7.508 seconds (process running for 8.83)
+2026-11-16T08:25:44.564+07:00  INFO 37894 --- [nio-8090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-16T08:25:44.564+07:00  INFO 37894 --- [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-16T08:25:44.566+07:00  INFO 37894 --- [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+Hibernate: select m1_0.nim,m1_0.alamat,m1_0.jenis_kelamin,m1_0.jurusan,m1_0.nama from mahasiswa m1_0
+Hibernate: select count(*) from mahasiswa m1_0 where m1_0.nim=?
+Hibernate: select m1_0.nim,m1_0.alamat,m1_0.jenis_kelamin,m1_0.jurusan,m1_0.nama from mahasiswa m1_0 where m1_0.nim=?
+Hibernate: insert into mahasiswa (alamat,jenis_kelamin,jurusan,nama,nim) values (?,?,?,?,?)
+Hibernate: select count(*) from mahasiswa m1_0 where m1_0.nim=?
+Hibernate: select m1_0.nim,m1_0.alamat,m1_0.jenis_kelamin,m1_0.jurusan,m1_0.nama from mahasiswa m1_0 where m1_0.nim=?
+Hibernate: insert into mahasiswa (alamat,jenis_kelamin,jurusan,nama,nim) values (?,?,?,?,?)
+Hibernate: select m1_0.nim,m1_0.alamat,m1_0.jenis_kelamin,m1_0.jurusan,m1_0.nama from mahasiswa m1_0
+Hibernate: select m1_0.nim,m1_0.alamat,m1_0.jenis_kelamin,m1_0.jurusan,m1_0.nama from mahasiswa m1_0 where m1_0.nim=?
+Hibernate: select m1_0.nim,m1_0.alamat,m1_0.jenis_kelamin,m1_0.jurusan,m1_0.nama from mahasiswa m1_0 where m1_0.nim=?
+Hibernate: select count(*) from mahasiswa m1_0 where m1_0.nim=?
