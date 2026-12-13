@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Patient - SRSS Frontend</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('patient')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Patient', '/patient/')}"></header>
+            <div th:replace="~{fragments/layout :: toast}"></div>
+
+            <main class="card">
+                <div class="card-header">
+                    <a th:href="@{/patient/add}" class="btn btn-info">Add Patient</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th>Patient Number</th>
+                            <th>Patient Name</th>
+                            <th>Phone Number</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="patient : ${patients}">
+                            <td th:text="${patient.patientNumber}"></td>
+                            <td th:text="${patient.patientName}"></td>
+                            <td th:text="${patient.phoneNumber}"></td>
+                            <td>
+                                <div class="action-group" role="group" aria-label="Actions">
+                                    <a th:href="@{/patient/detail(id=${patient.patientId})}" class="btn btn-info btn-sm">Detail</a>
+                                    <a th:href="@{/patient/update(id=${patient.patientId})}" class="btn btn-warning btn-sm">Edit</a>
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            data-patient-delete-trigger
+                                            th:attr="data-patient-id=${patient.patientId}, data-patient-name=${patient.patientName}">
+                                        Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${patients == null or #lists.isEmpty(patients)}">
+                            <td colspan="4" class="empty-state">
+                                Belum ada data pasien (pastikan backend API <code>/patient/getAll</code> berjalan).
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus Pasien (Slide 12 & 13) -->
+<div id="modalDelete" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalCenterTitle">
+    <div class="modal-dialog">
+        <form th:action="@{/patient/delete}" method="post" style="margin: 0;">
+            <div class="modal-header">
+                <h5 id="modalCenterTitle" class="modal-title">Delete Pasien</h5>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="patientId" name="patientId" value="">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="patientName" class="form-label">Are you sure you want to delete the patient?</label>
+                    <input type="text"
+                           id="patientName"
+                           name="patientName"
+                           class="form-control"
+                           placeholder="enter patient name"
+                           readonly>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-modal-close>Cancel</button>
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>

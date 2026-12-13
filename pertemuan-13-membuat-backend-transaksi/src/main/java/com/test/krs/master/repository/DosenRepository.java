@@ -1,0 +1,10 @@
+package com.test.krs.master.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.test.krs.master.entity.Dosen;
+
+@Repository
+public interface DosenRepository extends JpaRepository<Dosen, String> {
+}

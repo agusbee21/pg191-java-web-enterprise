@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Mahasiswa - Master Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Mahasiswa', '/mahasiswa/')}"></header>
+
+            <main class="card">
+                <div class="card-header">
+                    <h5>Detail Mahasiswa</h5>
+                </div>
+                <div class="card-body">
+                    <div class="detail-grid">
+                        <div class="detail-label">NIM</div>
+                        <div class="detail-value" th:text="${mahasiswa.nim}"></div>
+
+                        <div class="detail-label">Nama Mahasiswa</div>
+                        <div class="detail-value" th:text="${mahasiswa.nama}"></div>
+
+                        <div class="detail-label">Jenis Kelamin</div>
+                        <div class="detail-value"
+                             th:text="${mahasiswa.jenisKelamin == 'L' ? 'Laki-Laki' : (mahasiswa.jenisKelamin == 'P' ? 'Perempuan' : mahasiswa.jenisKelamin)}"></div>
+
+                        <div class="detail-label">Jurusan</div>
+                        <div class="detail-value" th:text="${mahasiswa.jurusan}"></div>
+
+                        <div class="detail-label">Alamat</div>
+                        <div class="detail-value" th:text="${mahasiswa.alamat}"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/mahasiswa/update(nim=${mahasiswa.nim})}" class="btn btn-warning">Edit</a>
+                        <a th:href="@{/mahasiswa/}" class="btn btn-secondary">Kembali</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>

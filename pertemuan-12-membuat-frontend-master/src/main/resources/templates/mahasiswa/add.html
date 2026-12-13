@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Mahasiswa - Master Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Mahasiswa', '/mahasiswa/')}"></header>
+            <div th:replace="~{fragments/layout :: toast}"></div>
+
+            <main class="card">
+                <div class="card-header">
+                    <h5>Add Mahasiswa</h5>
+                </div>
+                <div class="card-body">
+                    <form id="mahasiswaForm" th:action="@{/mahasiswa/add}" method="post" th:object="${mahasiswa}">
+                        <div class="form-group">
+                            <label for="nim" class="form-label">NIM</label>
+                            <input type="text"
+                                   id="nim"
+                                   th:field="*{nim}"
+                                   class="form-control"
+                                   th:classappend="${validationErrors != null and validationErrors.containsKey('nim')} ? 'is-invalid' : ''"
+                                   inputmode="numeric"
+                                   pattern="[0-9]+"
+                                   title="NIM hanya boleh berisi angka (tidak boleh huruf)"
+                                   placeholder="Masukkan NIM (hanya angka, contoh: 1911501111)"
+                                   autocomplete="off"
+                                   required>
+                            <div id="nimError"
+                                 class="field-error"
+                                 th:classappend="${validationErrors != null and validationErrors.containsKey('nim')} ? 'visible' : ''"
+                                 th:text="${validationErrors != null ? validationErrors['nim'] : ''}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nama" class="form-label">Nama Mahasiswa</label>
+                            <input type="text"
+                                   id="nama"
+                                   th:field="*{nama}"
+                                   class="form-control"
+                                   th:classappend="${validationErrors != null and validationErrors.containsKey('nama')} ? 'is-invalid' : ''"
+                                   pattern="^[^0-9]+$"
+                                   title="Nama Mahasiswa tidak boleh mengandung angka"
+                                   placeholder="Masukkan nama mahasiswa (tidak boleh mengandung angka)"
+                                   autocomplete="off"
+                                   required>
+                            <div id="namaError"
+                                 class="field-error"
+                                 th:classappend="${validationErrors != null and validationErrors.containsKey('nama')} ? 'visible' : ''"
+                                 th:text="${validationErrors != null ? validationErrors['nama'] : ''}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Jenis Kelamin</label>
+                            <div class="radio-group">
+                                <label class="form-check-inline" for="jkLakiLaki">
+                                    <input type="radio"
+                                           id="jkLakiLaki"
+                                           th:field="*{jenisKelamin}"
+                                           value="Laki-Laki"
+                                           class="form-check-input"
+                                           required>
+                                    <span>Laki-Laki</span>
+                                </label>
+                                <label class="form-check-inline" for="jkPerempuan">
+                                    <input type="radio"
+                                           id="jkPerempuan"
+                                           th:field="*{jenisKelamin}"
+                                           value="Perempuan"
+                                           class="form-check-input"
+                                           required>
+                                    <span>Perempuan</span>
+                                </label>
+                            </div>
+                            <div class="field-error"
+                                 th:classappend="${validationErrors != null and validationErrors.containsKey('jenisKelamin')} ? 'visible' : ''"
+                                 th:text="${validationErrors != null ? validationErrors['jenisKelamin'] : ''}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jurusan" class="form-label">Jurusan</label>
+                            <select id="jurusan"
+                                    th:field="*{jurusan}"
+                                    class="form-select"
+                                    th:classappend="${validationErrors != null and validationErrors.containsKey('jurusan')} ? 'is-invalid' : ''"
+                                    required>
+                                <option value="">-- Pilih Jurusan --</option>
+                                <option th:each="itemJurusan : ${daftarJurusan}"
+                                        th:value="${itemJurusan}"
+                                        th:text="${itemJurusan}"></option>
+                            </select>
+                            <div class="field-error"
+                                 th:classappend="${validationErrors != null and validationErrors.containsKey('jurusan')} ? 'visible' : ''"
+                                 th:text="${validationErrors != null ? validationErrors['jurusan'] : ''}"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alamat" class="form-label">Alamat</label>
+                            <textarea id="alamat"
+                                      th:field="*{alamat}"
+                                      rows="3"
+                                      class="form-control"
+                                      th:classappend="${validationErrors != null and validationErrors.containsKey('alamat')} ? 'is-invalid' : ''"
+                                      placeholder="Masukkan alamat lengkap"
+                                      required></textarea>
+                            <div class="field-error"
+                                 th:classappend="${validationErrors != null and validationErrors.containsKey('alamat')} ? 'visible' : ''"
+                                 th:text="${validationErrors != null ? validationErrors['alamat'] : ''}"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <a th:href="@{/mahasiswa/}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>

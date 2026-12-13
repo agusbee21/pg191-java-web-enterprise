@@ -1,0 +1,49 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24866 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< com.srss:srss-backend >------------------------
+[INFO] Building srss-backend 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ srss-backend ---
+[INFO] Deleting /Users/agusbudihartoyo/learn/javaent/pg191-java-web-enterprise/pertemuan-07-pengujian-unit/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ srss-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ srss-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ srss-backend ---
+[INFO] skip non existing resourceDirectory /Users/agusbudihartoyo/learn/javaent/pg191-java-web-enterprise/pertemuan-07-pengujian-unit/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ srss-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ srss-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.srss.backend.controller.PatientControllerTest
+13:05:56.504 [main] ERROR com.srss.backend.controller.PatientController -- Unexpected error: Database connection lost
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.182 s -- in com.srss.backend.controller.PatientControllerTest
+[INFO] Running com.srss.backend.service.PatientServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.204 s -- in com.srss.backend.service.PatientServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.099 s
+[INFO] Finished at: 2026-12-13T13:05:56+07:00
+[INFO] ------------------------------------------------------------------------

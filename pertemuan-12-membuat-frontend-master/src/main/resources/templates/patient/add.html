@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient - Master Patient</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('patient')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Patient', '/patient/')}"></header>
+            <div th:replace="~{fragments/layout :: toast}"></div>
+
+            <main class="card">
+                <div class="card-header">
+                    <h5>Add Patient</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/patient/add}" method="post" th:object="${patient}">
+                        <div class="form-group">
+                            <label for="patientName" class="form-label">Patient Name</label>
+                            <input type="text"
+                                   id="patientName"
+                                   th:field="*{patientName}"
+                                   class="form-control"
+                                   placeholder="enter patient name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber" class="form-label">Phone Number</label>
+                            <input type="number"
+                                   id="phoneNumber"
+                                   th:field="*{phoneNumber}"
+                                   class="form-control"
+                                   placeholder="enter phone number"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                            <input type="date"
+                                   id="dateOfBirth"
+                                   th:field="*{dateOfBirth}"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <div class="radio-group">
+                                <label class="form-check-inline" for="genderMale">
+                                    <input type="radio" id="genderMale" th:field="*{gender}" value="Male" class="form-check-input" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="form-check-inline" for="genderFemale">
+                                    <input type="radio" id="genderFemale" th:field="*{gender}" value="Female" class="form-check-input" required>
+                                    <span>Female</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category" class="form-label">Category</label>
+                            <select id="category" th:field="*{category}" class="form-select" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Umum">Umum</option>
+                                <option value="BPJS">BPJS</option>
+                                <option value="Asuransi">Asuransi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea id="address"
+                                      th:field="*{address}"
+                                      rows="3"
+                                      class="form-control"
+                                      placeholder="enter address"
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                            <a th:href="@{/patient/}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>

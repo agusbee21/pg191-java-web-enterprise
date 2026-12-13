@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        p {
+            font-size: 18px;
+            color: #222222;
+            margin-bottom: 32px;
+        }
+        button {
+            background-color: #3498db;
+            color: #ffffff;
+            border: none;
+            padding: 12px 26px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Mahasiswa</h1>
+    <p id="pesan">Halo, <span th:text="${namaUser}">User</span>! Klik tombol di bawah untuk mengubah pesan.</p>
+    <button type="button" onclick="ubahPesan()">Ubah Pesan</button>
+
+    <script>
+        function ubahPesan() {
+            const elemenPesan = document.getElementById("pesan");
+            elemenPesan.textContent = "Selamat datang di halaman dashboard!";
+        }
+    </script>
+</body>
+</html>

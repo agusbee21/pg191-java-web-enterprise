@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Sidebar Sneat Admin (persis Slide 16: Logo + Menu -> MASTER -> Mahasiswa & Patient) -->
+<aside th:fragment="sidebar(activeMenu)" id="layout-menu" class="layout-menu">
+    <a th:href="@{/mahasiswa/}" class="app-brand">
+        <span class="app-brand-logo" aria-hidden="true">
+            <svg width="26" height="32" viewBox="0 0 25 42" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <path d="M13.7918663,0.358365126 L3.39788168,7.44174259 C0.566865006,9.69408886 -0.379795268,12.4788597 0.557900856,15.7960551 C0.68998853,16.2305145 1.09562888,17.7872135 3.12357076,19.2293357 C3.8146334,19.7207684 5.32369333,20.3834223 7.65075054,21.2172976 L7.59773219,21.2525164 L2.63468769,24.5493413 C0.445452254,26.3002124 0.0884951797,28.5083815 1.56381646,31.1738486 C2.83770406,32.8170431 5.20850219,33.2640127 7.09180128,32.5391577 C8.347334,32.0559211 11.4559176,30.0011079 16.4175519,26.3747182 C18.0338572,24.4997857 18.6973423,22.4544883 18.4080071,20.2388261 C17.963753,17.5346866 16.1776345,15.5799961 13.0496516,14.3747546 L10.9194936,13.4715819 L18.6192054,7.984237 L13.7918663,0.358365126 Z" id="sneat-path-1"></path>
+                </defs>
+                <g fill="#696cff">
+                    <use href="#sneat-path-1"></use>
+                </g>
+            </svg>
+        </span>
+        <span class="app-brand-text">Menu</span>
+    </a>
+
+    <ul class="menu-inner">
+        <li class="menu-header">MASTER</li>
+
+        <li class="menu-item" th:classappend="${activeMenu == 'mahasiswa'} ? 'active' : ''">
+            <a th:href="@{/mahasiswa/}" class="menu-link">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Mahasiswa</span>
+            </a>
+        </li>
+
+        <li class="menu-item" th:classappend="${activeMenu == 'patient'} ? 'active' : ''">
+            <a th:href="@{/patient/}" class="menu-link">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+                <span>Patient</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="menu-footer">
+        PG191 &middot; Pertemuan 11
+    </div>
+</aside>
+
+<!-- Overlay untuk mobile -->
+<div th:fragment="overlay" id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<!-- Top Navbar Card -->
+<header th:fragment="navbar(pageTitle, homeUrl)" class="layout-navbar">
+    <div class="navbar-left">
+        <button type="button" class="sidebar-toggle" data-sidebar-toggle aria-label="Buka menu">&#9776;</button>
+        <a th:href="@{${homeUrl}}" class="page-header-title" th:text="${pageTitle}">Master Mahasiswa</a>
+    </div>
+</header>
+
+<!-- Toast Notification -->
+<div th:fragment="toast">
+    <div th:if="${toastMessage}"
+         th:classappend="${toastType == 'success'} ? 'toast-success' : 'toast-failed'"
+         class="toast-banner" role="alert">
+        <span th:text="${toastMessage}"></span>
+        <button type="button" class="toast-close" data-toast-close aria-label="Tutup">&times;</button>
+    </div>
+
+    <div th:if="${errorMessage}" class="toast-banner toast-failed" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="toast-close" data-toast-close aria-label="Tutup">&times;</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Mata Kuliah</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            margin: 24px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 800px;
+        }
+        th, td {
+            border: 1px solid #555;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Daftar Mata Kuliah</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Mata Kuliah</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="mk, iterStat : ${mataKuliah}">
+                <td th:text="${iterStat.count}">1</td>
+                <td th:text="${mk}">Nama Mata Kuliah</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

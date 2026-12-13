@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "PG191 Pertemuan 06 - RESTful API Mahasiswa (CRUD Lengkap)",
+    "description": "Koleksi Postman untuk pengujian Tugas Mandiri Pertemuan 06 (GET, POST, PUT, DELETE) API Mahasiswa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "url-local",
+      "value": "http://localhost:8090"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. POST Add Mahasiswa 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nim\": \"2311510420\",\n    \"nama\": \"Agus Budi Hartoyo\",\n    \"jurusan\": \"Teknik Informatika\",\n    \"jenisKelamin\": \"L\",\n    \"alamat\": \"Jl. Budi Luhur No. 1, Jakarta\"\n}"
+        },
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/add",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "add"]
+        }
+      }
+    },
+    {
+      "name": "2. POST Add Mahasiswa 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nim\": \"2311510421\",\n    \"nama\": \"Budi Santoso\",\n    \"jurusan\": \"Sistem Informasi\",\n    \"jenisKelamin\": \"L\",\n    \"alamat\": \"Jl. Sudirman No. 2, Jakarta\"\n}"
+        },
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/add",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "add"]
+        }
+      }
+    },
+    {
+      "name": "3. GET All Mahasiswa",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/getAll",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "getAll"]
+        }
+      }
+    },
+    {
+      "name": "4. PUT Update Mahasiswa by NIM",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nama\": \"Budi Santoso Updated\",\n    \"alamat\": \"Jl. Ciledug Raya No. 99, Jakarta Selatan\",\n    \"jurusan\": \"Teknik Informatika\",\n    \"jenisKelamin\": \"L\"\n}"
+        },
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/update/2311510421",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "update", "2311510421"]
+        }
+      }
+    },
+    {
+      "name": "5. GET Mahasiswa by NIM (Verifikasi setelah Update)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/getByNim?nim=2311510421",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "getByNim"],
+          "query": [
+            {
+              "key": "nim",
+              "value": "2311510421"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. DELETE Mahasiswa by NIM",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/delete/2311510421",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "delete", "2311510421"]
+        }
+      }
+    },
+    {
+      "name": "7. GET Mahasiswa by NIM (Verifikasi setelah Delete -> 400)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/getByNim?nim=2311510421",
+          "host": ["{{url-local}}"],
+          "path": ["mahasiswa", "getByNim"],
+          "query": [
+            {
+              "key": "nim",
+              "value": "2311510421"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

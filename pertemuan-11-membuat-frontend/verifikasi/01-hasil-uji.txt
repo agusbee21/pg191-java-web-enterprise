@@ -1,0 +1,19 @@
+=== HASIL UJI END-TO-END PERTEMUAN 11 (FRONTEND MAHASISWA + BACKEND PERTEMUAN 06 H2) ===
+Backend  : http://localhost:8090 (pertemuan-06-membuat-backend-lanjutan, profil h2)
+Frontend : http://localhost:8080 (pertemuan-11-membuat-frontend / com.srss_frontend)
+
+[PASS] 1. GET /mahasiswa/add -> HTTP 200 (Form input lengkap tampil tanpa error + screenshot tersimpan)
+[PASS] 2. POST /mahasiswa/add (NIM 1911501111 - Jerry) -> tersimpan ke backend & tampil di daftar mahasiswa dengan toast sukses
+[PASS] 3. POST /mahasiswa/add (NIM 2311510420 - Agus Budi Hartoyo) -> tersimpan ke backend & tampil di daftar mahasiswa
+[PASS] 4. POST /mahasiswa/add (NIM mengandung huruf '2311ABC') -> ditolak dengan pesan validasi NIM
+[PASS] 5. POST /mahasiswa/add (Nama mengandung angka 'Siti123') -> ditolak dengan pesan validasi Nama
+[PASS] 6. POST /mahasiswa/add (NIM duplikat 1911501111) -> menampilkan toast gagal dari backend ('NIM 1911501111 sudah terdaftar')
+[PASS] 7. GET /mahasiswa/ -> HTTP 200, menampilkan sidebar Sneat & daftar mahasiswa (1911501111 & 2311510420)
+[PASS] 8. GET http://localhost:8090/mahasiswa/getAll -> {"status":{"responseCode":200,"responseMessage":"Success"},"mahasiswaList":[{"nim":"1911501111","nama":"Jerry","jurusan":"Teknik Informatika","jenisKelamin":"Laki-Laki","alamat":"Indonesia, Tangerang"},{"nim":"2311510420","nama":"Agus Budi Hartoyo","jurusan":"Teknik Informatika","jenisKelamin":"Laki-Laki","alamat":"Jl. Ciledug Raya, Jakarta Selatan"}]}
+[PASS] 9. GET /mahasiswa/detail?nim=1911501111 -> HTTP 200 (halaman detail mahasiswa tampil)
+[PASS] 10. POST /mahasiswa/update (NIM 1911501111) -> data berhasil diubah di backend & tampil terbarui
+[PASS] 11. POST /mahasiswa/delete (NIM 1911501111) -> data terhapus di backend, tersisa 2311510420 di tabel
+[PASS] 12. GET /patient/add -> HTTP 200 (halaman contoh materi Patient tampil tanpa error)
+
+RINGKASAN: 12/12 skenario end-to-end LULUS tanpa error.
+Screenshot tersimpan: 02-halaman-input-mahasiswa.png & 03-halaman-daftar-mahasiswa.png

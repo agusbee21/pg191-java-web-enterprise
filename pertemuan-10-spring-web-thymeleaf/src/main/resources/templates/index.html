@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 10 — Spring Web dan Thymeleaf</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: #5c6b7a;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #ffffff;
+            border: 1px solid #dce3ea;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            padding: 14px 18px;
+        }
+        a {
+            color: #2980b9;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .desc {
+            display: block;
+            margin-top: 4px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pertemuan 10 — Spring Web &amp; Thymeleaf</h1>
+    <p class="subtitle">
+        <span th:text="${namaMahasiswa}">Mahasiswa</span> (<span th:text="${nim}">NIM</span>) — PG191 Pemrograman Java Web dan Enterprise
+    </p>
+
+    <ul>
+        <li>
+            <a href="/hello">Contoh Materi — /hello</a>
+            <span class="desc">Contoh dasar controller MVC dengan Thymeleaf (greeting.html).</span>
+        </li>
+        <li>
+            <a href="/profile">Tugas 1: Profil Mahasiswa — /profile</a>
+            <span class="desc">Menampilkan nama, NIM, dan jurusan dengan <code>th:text</code>.</span>
+        </li>
+        <li>
+            <a href="/welcome/Andi">Tugas 2: Pesan Selamat Datang — /welcome/Andi</a>
+            <span class="desc">Mengambil parameter nama dari URL menggunakan <code>@PathVariable</code>.</span>
+        </li>
+        <li>
+            <a href="/matakuliah">Tugas 3: Daftar Mata Kuliah — /matakuliah</a>
+            <span class="desc">Menampilkan <code>List</code> mata kuliah dalam tabel HTML dengan <code>th:each</code>.</span>
+        </li>
+        <li>
+            <a href="/dashboard">Tugas 4: Dashboard (CSS &amp; JS Internal) — /dashboard</a>
+            <span class="desc">CSS di <code>&lt;style&gt;</code> dan JS di <code>&lt;script&gt;</code> dalam satu file.</span>
+        </li>
+        <li>
+            <a href="/info">Tugas 5: Halaman Informasi (CSS &amp; JS Eksternal) — /info</a>
+            <span class="desc">Menggunakan <code>/css/style.css</code> dan <code>/js/script.js</code> terpisah.</span>
+        </li>
+    </ul>
+</body>
+</html>

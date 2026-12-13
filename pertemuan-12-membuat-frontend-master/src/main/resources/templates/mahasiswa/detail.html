@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahasiswa Detail - Master Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Mahasiswa', '/mahasiswa/')}"></header>
+
+            <main class="card">
+                <div class="card-header">
+                    <h5>Mahasiswa Detail</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="detailNim" class="form-label">Nim</label>
+                        <input type="text"
+                               id="detailNim"
+                               class="form-control"
+                               th:value="${mahasiswa.nim}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailNama" class="form-label">Nama</label>
+                        <input type="text"
+                               id="detailNama"
+                               class="form-control"
+                               th:value="${mahasiswa.nama}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <div class="radio-group">
+                            <label class="form-check-inline disabled" for="detailJkLaki">
+                                <input type="radio"
+                                       id="detailJkLaki"
+                                       name="jenisKelamin"
+                                       value="Laki-Laki"
+                                       class="form-check-input"
+                                       th:checked="${mahasiswa.jenisKelamin == 'Laki-Laki' or mahasiswa.jenisKelamin == 'L'}"
+                                       disabled>
+                                <span>Laki-Laki</span>
+                            </label>
+                            <label class="form-check-inline disabled" for="detailJkPerempuan">
+                                <input type="radio"
+                                       id="detailJkPerempuan"
+                                       name="jenisKelamin"
+                                       value="Perempuan"
+                                       class="form-check-input"
+                                       th:checked="${mahasiswa.jenisKelamin == 'Perempuan' or mahasiswa.jenisKelamin == 'P'}"
+                                       disabled>
+                                <span>Perempuan</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailJurusan" class="form-label">Jurusan</label>
+                        <select id="detailJurusan" class="form-select" disabled>
+                            <option th:each="itemJurusan : ${daftarJurusan}"
+                                    th:value="${itemJurusan}"
+                                    th:text="${itemJurusan}"
+                                    th:selected="${itemJurusan == mahasiswa.jurusan}"></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailAlamat" class="form-label">Alamat</label>
+                        <textarea id="detailAlamat"
+                                  rows="3"
+                                  class="form-control"
+                                  th:text="${mahasiswa.alamat}"
+                                  readonly></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/mahasiswa/}" class="btn btn-secondary">Kembali</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>

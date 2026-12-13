@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Detail - Master Patient</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('patient')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Patient', '/patient/')}"></header>
+
+            <main class="card">
+                <div class="card-header">
+                    <h5>Patient Detail</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="detailPatientNumber" class="form-label">Patient Number</label>
+                        <input type="text" id="detailPatientNumber" class="form-control" th:value="${patient.patientNumber}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailPatientName" class="form-label">Patient Name</label>
+                        <input type="text" id="detailPatientName" class="form-control" th:value="${patient.patientName}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailPhoneNumber" class="form-label">Phone Number</label>
+                        <input type="text" id="detailPhoneNumber" class="form-control" th:value="${patient.phoneNumber}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailDob" class="form-label">Date of Birth</label>
+                        <input type="date" id="detailDob" class="form-control" th:value="${patient.dateOfBirth}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <div class="radio-group">
+                            <label class="form-check-inline disabled" for="detailGenderMale">
+                                <input type="radio" id="detailGenderMale" name="gender" value="Male" class="form-check-input" th:checked="${patient.gender == 'Male'}" disabled>
+                                <span>Male</span>
+                            </label>
+                            <label class="form-check-inline disabled" for="detailGenderFemale">
+                                <input type="radio" id="detailGenderFemale" name="gender" value="Female" class="form-check-input" th:checked="${patient.gender == 'Female'}" disabled>
+                                <span>Female</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailCategory" class="form-label">Category</label>
+                        <input type="text" id="detailCategory" class="form-control" th:value="${patient.category}" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="detailAddress" class="form-label">Address</label>
+                        <textarea id="detailAddress" rows="3" class="form-control" th:text="${patient.address}" readonly></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/patient/}" class="btn btn-secondary">Back</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+=== HASIL UJI LIVE BACKEND TRANSAKSI KRS (PERTEMUAN 13, PROFIL H2) ===
+Base URL: http://localhost:8090
+
+[PASS] 1. GET /mahasiswa/getAll (200): {"status":{"responseCode":200,"responseMessage":"Success"},"mahasiswa":[{"nim":"2021001","nama":"Ahmad Rizki","alamat":"Jakarta","jurusan":"Informatika","jenisKelamin":"L"},{"nim":"2311510420","nama":"Agus Budi Hartoyo","alamat":"Jakarta Selatan","jurusan":"Teknik Informatika","jenisKelamin":"L"}]}
+[PASS] 2. GET /dosen/getAll (200): {"status":{"responseCode":200,"responseMessage":"Success"},"dosen":[{"nip":"198501012010121001","nama":"Dr. Ahmad Susanto, M.Kom"},{"nip":"198703152012012002","nama":"Dr. Dewi Lestari, M.T."}]}
+[PASS] 3. GET /matakuliah/getAll (200): {"status":{"responseCode":200,"responseMessage":"Success"},"matakuliah":[{"kodeMatkul":"IF101","nama":"Pemrograman Dasar","dosen":{"nip":"198501012010121001","nama":"Dr. Ahmad Susanto, M.Kom"},"sks":3},{"kodeMatkul":"PG191","nama":"Pemrograman Java Web dan Enterprise","dosen":{"nip":"198703152012012002","nama":"Dr. Dewi Lestari, M.T."},"sks":3}]}
+[PASS] 4. POST /krs/add (200): {"responseCode":200,"responseMessage":"Success"}
+[PASS] 5. GET /krs/getAll (200): {"status":{"responseCode":200,"responseMessage":"Success"},"krs":[{"id":1,"mahasiswa":{"nim":"2021001","nama":"Ahmad Rizki","alamat":"Jakarta","jurusan":"Informatika","jenisKelamin":"L"},"matakuliah":{"kodeMatkul":"IF101","nama":"Pemrograman Dasar","dosen":{"nip":"198501012010121001","nama":"Dr. Ahmad Susanto, M.Kom"},"sks":3},"semester":1,"tahunAkademik":"2023/2024"}]}
+[PASS] 6. GET /krs/getById?id=1 (200): {"status":{"responseCode":200,"responseMessage":"Success"},"krs":[{"id":1,"mahasiswa":{"nim":"2021001","nama":"Ahmad Rizki","alamat":"Jakarta","jurusan":"Informatika","jenisKelamin":"L"},"matakuliah":{"kodeMatkul":"IF101","nama":"Pemrograman Dasar","dosen":{"nip":"198501012010121001","nama":"Dr. Ahmad Susanto, M.Kom"},"sks":3},"semester":1,"tahunAkademik":"2023/2024"}]}
+[PASS] 7. PUT /krs/update/1 (200): {"responseCode":200,"responseMessage":"Success"}
+[PASS] 8. GET /krs/getById?id=1 setelah ubah (200): {"status":{"responseCode":200,"responseMessage":"Success"},"krs":[{"id":1,"mahasiswa":{"nim":"2021001","nama":"Ahmad Rizki","alamat":"Jakarta","jurusan":"Informatika","jenisKelamin":"L"},"matakuliah":{"kodeMatkul":"IF101","nama":"Pemrograman Dasar","dosen":{"nip":"198501012010121001","nama":"Dr. Ahmad Susanto, M.Kom"},"sks":3},"semester":1,"tahunAkademik":"2025/2026"}]}
+[PASS] 9. POST /krs/add NIM tidak ditemukan (400): {"responseCode":400,"responseMessage":"Mahasiswa dengan NIM 9999999 tidak ditemukan"}
+[PASS] 10. DELETE /krs/delete/1 (200): {"responseCode":200,"responseMessage":"Success"}
+[PASS] 11. GET /krs/getById?id=1 setelah hapus (400): {"status":{"responseCode":400,"responseMessage":"KRS with ID 1 not found"},"krs":null}
+
+RINGKASAN: 11/11 skenario uji live REST API KRS LULUS tanpa error.

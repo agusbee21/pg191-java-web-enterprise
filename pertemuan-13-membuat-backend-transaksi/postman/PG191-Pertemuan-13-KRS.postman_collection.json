@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "PG191 - Pertemuan 13 - Backend Transaksi KRS",
+    "description": "Koleksi pengujian RESTful API Transaksi KRS (Tambah, Tampil Semua, Tampil Berdasarkan ID, Ubah, Hapus) serta Master Data (Mahasiswa, Dosen, Matakuliah).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "url-local",
+      "value": "http://localhost:8090"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Tambah KRS (POST /krs/add)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2021001\",\n    \"nama\": \"Ahmad Rizki\",\n    \"alamat\": \"Jakarta\",\n    \"jurusan\": \"Informatika\",\n    \"jenisKelamin\": \"L\"\n  },\n  \"matakuliah\": {\n    \"kodeMatkul\": \"IF101\",\n    \"nama\": \"Pemrograman Dasar\",\n    \"dosen\": {\n      \"nip\": \"198501012010121001\",\n      \"nama\": \"Dr. Ahmad Susanto, M.Kom\"\n    },\n    \"sks\": 3\n  },\n  \"semester\": 1,\n  \"tahunAkademik\": \"2023/2024\"\n}"
+        },
+        "url": {
+          "raw": "{{url-local}}/krs/add",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "krs",
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Tampil Semua KRS (GET /krs/getAll)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/krs/getAll",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "krs",
+            "getAll"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Tampil KRS Berdasarkan ID (GET /krs/getById?id=1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/krs/getById?id=1",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "krs",
+            "getById"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Ubah KRS Berdasarkan ID (PUT /krs/update/1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2021001\",\n    \"nama\": \"Ahmad Rizki\",\n    \"alamat\": \"Jakarta\",\n    \"jurusan\": \"Informatika\",\n    \"jenisKelamin\": \"L\"\n  },\n  \"matakuliah\": {\n    \"kodeMatkul\": \"IF101\",\n    \"nama\": \"Pemrograman Dasar\",\n    \"dosen\": {\n      \"nip\": \"198501012010121001\",\n      \"nama\": \"Dr. Ahmad Susanto, M.Kom\"\n    },\n    \"sks\": 3\n  },\n  \"semester\": 1,\n  \"tahunAkademik\": \"2025/2026\"\n}"
+        },
+        "url": {
+          "raw": "{{url-local}}/krs/update/1",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "krs",
+            "update",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Hapus KRS Berdasarkan ID (DELETE /krs/delete/1)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/krs/delete/1",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "krs",
+            "delete",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Verifikasi Hasil Hapus (GET /krs/getById?id=1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/krs/getById?id=1",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "krs",
+            "getById"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Master - Tampil Semua Mahasiswa (GET /mahasiswa/getAll)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/mahasiswa/getAll",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "mahasiswa",
+            "getAll"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Master - Tampil Semua Dosen (GET /dosen/getAll)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/dosen/getAll",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "dosen",
+            "getAll"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Master - Tampil Semua Matakuliah (GET /matakuliah/getAll)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url-local}}/matakuliah/getAll",
+          "host": [
+            "{{url-local}}"
+          ],
+          "path": [
+            "matakuliah",
+            "getAll"
+          ]
+        }
+      }
+    }
+  ]
+}

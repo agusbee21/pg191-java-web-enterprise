@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Informasi</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Halaman Informasi</h1>
+        <p><strong>Judul :</strong> <span th:text="${judul}">Judul Informasi</span></p>
+        <p><strong>Deskripsi :</strong> <span th:text="${deskripsi}">Deskripsi Informasi</span></p>
+
+        <button type="button" onclick="tampilkanInfo()">Tampilkan Info</button>
+        <p id="info-tambahan"></p>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

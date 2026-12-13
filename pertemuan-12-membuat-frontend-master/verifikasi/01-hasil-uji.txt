@@ -1,0 +1,25 @@
+=== HASIL UJI END-TO-END PERTEMUAN 12 (FRONTEND MASTER + BACKEND PERTEMUAN 06 H2) ===
+Backend  : http://localhost:8090 (pertemuan-06-membuat-backend-lanjutan, profil h2)
+Frontend : http://localhost:8080 (pertemuan-12-membuat-frontend-master / com.srss_frontend)
+
+[PASS] 1. GET /mahasiswa/add -> HTTP 200 (Form input mahasiswa tampil tanpa error)
+[PASS] 2. POST /mahasiswa/add (NIM 1911501111 - Jerry) -> tersimpan ke backend & tampil dengan toast sukses
+[PASS] 3. POST /mahasiswa/add (NIM 2311510420 - Agus Budi Hartoyo) -> tersimpan ke backend & tampil di daftar
+[PASS] 4. POST /mahasiswa/add (NIM 2021002 - Siti Aminah) -> tersimpan ke backend & tampil di daftar
+[PASS] 5. GET /mahasiswa/ -> HTTP 200, menampilkan daftar 3 mahasiswa dengan tombol Detail, Edit, Hapus + screenshot 02-halaman-daftar-mahasiswa.png
+[PASS] 6. GET /mahasiswa/detail?nim=1911501111 -> HTTP 200 (Halaman Mahasiswa Detail read-only tampil + screenshot 03-halaman-detail-mahasiswa.png)
+[PASS] 7. GET /mahasiswa/detail/2311510420 -> HTTP 200 (endpoint detail path variable berfungsi)
+[PASS] 8. GET /mahasiswa/detail?nim=999999 -> redirect ke /mahasiswa/ dengan notifikasi toast gagal
+[PASS] 9. GET /mahasiswa/update?nim=1911501111 -> HTTP 200 (Form Edit Mahasiswa terisi otomatis + screenshot 04-halaman-edit-mahasiswa.png)
+[PASS] 10. POST /mahasiswa/update (Nama 'Jerry123') -> ditolak validasi server-side di halaman Edit Mahasiswa
+[PASS] 11. POST /mahasiswa/update (NIM 1911501111 -> 'Jerry Pratama', Sistem Informasi) -> berhasil diubah di backend (PUT) & tampil dengan toast sukses
+[PASS] 12. Modal Konfirmasi Hapus (klik Hapus pada NIM 1911501111) -> modal terbuka otomatis dengan nama 'Jerry Pratama' (readonly) + screenshot 05-modal-hapus-mahasiswa.png
+[PASS] 13. POST /mahasiswa/delete (NIM 1911501111) -> data terhapus di backend (DELETE) dengan toast sukses; tersisa NIM 2311510420, 2021002
+[PASS] 14. GET /patient/ & GET /patient/add -> HTTP 200 (contoh materi Master Patient & modal Delete Pasien tampil tanpa error)
+
+RINGKASAN: 14/14 skenario end-to-end LULUS tanpa error.
+Screenshot tersimpan:
+- 02-halaman-daftar-mahasiswa.png (Daftar Mahasiswa + tombol Detail, Edit, Hapus)
+- 03-halaman-detail-mahasiswa.png (Mahasiswa Detail berdasarkan NIM)
+- 04-halaman-edit-mahasiswa.png (Form Edit Mahasiswa otomatis terisi)
+- 05-modal-hapus-mahasiswa.png (Modal Konfirmasi Hapus Mahasiswa)

@@ -1,0 +1,11 @@
+============================================================
+ HASIL VERIFIKASI TUGAS MANDIRI - Pertemuan 09 (Pengenalan Web)
+============================================================
+
+[PASS] Latihan 1 (latihan1.html): title 'Belajar HTML', <h1>, dan <p> tentang HTML
+[PASS] Latihan 2 (latihan2.html): CSS internal (background-color, warna h1 berbeda, p font-size >= 16px)
+[PASS] Latihan 3 (tampilan.html + style.css): CSS eksternal terhubung & mengatur latar, font, ukuran teks
+[PASS] Latihan 4 (javascript.html + ubah.js): tombol 'Ubah Teks' mengubah paragraf menjadi 'JavaScript berhasil dijalankan'
+[PASS] Latihan 5 (latihan5.html + latihan5.css + latihan5.js): HTML + CSS eksternal + JS eksternal terhubung & berjalan
+
+Total: 5/5 pemeriksaan lulus.

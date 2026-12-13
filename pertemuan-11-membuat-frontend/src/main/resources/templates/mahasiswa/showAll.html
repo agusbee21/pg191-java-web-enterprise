@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Mahasiswa - Master Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/assets/css/sneat.css}">
+</head>
+<body>
+<div class="layout-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
+    <div th:replace="~{fragments/layout :: overlay}"></div>
+
+    <div class="layout-page">
+        <div class="content-wrapper">
+            <header th:replace="~{fragments/layout :: navbar('Master Mahasiswa', '/mahasiswa/')}"></header>
+            <div th:replace="~{fragments/layout :: toast}"></div>
+
+            <main class="card">
+                <div class="card-header">
+                    <a th:href="@{/mahasiswa/add}" class="btn btn-info">Add Mahasiswa</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Jurusan</th>
+                            <th>Alamat</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="mahasiswa : ${mahasiswaList}">
+                            <td th:text="${mahasiswa.nim}"></td>
+                            <td th:text="${mahasiswa.nama}"></td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${mahasiswa.jenisKelamin == 'Perempuan' or mahasiswa.jenisKelamin == 'P'} ? 'badge-perempuan' : 'badge-laki'"
+                                      th:text="${mahasiswa.jenisKelamin == 'L' ? 'Laki-Laki' : (mahasiswa.jenisKelamin == 'P' ? 'Perempuan' : mahasiswa.jenisKelamin)}"></span>
+                            </td>
+                            <td th:text="${mahasiswa.jurusan}"></td>
+                            <td th:text="${mahasiswa.alamat}"></td>
+                            <td>
+                                <div class="action-group" role="group" aria-label="Actions">
+                                    <a th:href="@{/mahasiswa/detail(nim=${mahasiswa.nim})}" class="btn btn-info btn-sm">Detail</a>
+                                    <a th:href="@{/mahasiswa/update(nim=${mahasiswa.nim})}" class="btn btn-warning btn-sm">Edit</a>
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            data-delete-trigger
+                                            th:attr="data-mahasiswa-nim=${mahasiswa.nim}, data-mahasiswa-nama=${mahasiswa.nama}">
+                                        Hapus
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${mahasiswaList == null or #lists.isEmpty(mahasiswaList)}">
+                            <td colspan="6" class="empty-state">
+                                Belum ada data mahasiswa. Klik <strong>Add Mahasiswa</strong> untuk menambahkan data baru.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div id="modalDelete" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalDeleteTitle">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h5 id="modalDeleteTitle" class="modal-title">Konfirmasi Hapus</h5>
+            <button type="button" class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p id="deleteConfirmText" style="margin: 0;">Apakah Anda yakin ingin menghapus data mahasiswa ini?</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-modal-close>Batal</button>
+            <form th:action="@{/mahasiswa/delete}" method="post" style="margin: 0;">
+                <input type="hidden" id="deleteNimInput" name="nim" value="">
+                <button type="submit" class="btn btn-danger">Hapus</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/assets/js/app.js}"></script>
+</body>
+</html>
