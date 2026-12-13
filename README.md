@@ -1,165 +1,132 @@
 # PG191 — Pemrograman Java Web dan Enterprise
 
-Repository tugas mata kuliah **Pemrograman Java Web dan Enterprise (PG191, 3 SKS)**.
+| Mahasiswa | NIM | Prodi | Fakultas | Semester |
+|-----------|-----|-------|----------|----------|
+| **Agus Budi Hartoyo** | `2311510420` | Teknik Informatika | FTI — Universitas Budi Luhur | Ganjil 2026/2027 |
 
-- **Nama:** Agus Budi Hartoyo
-- **NIM:** 2311510420
-- **Program Studi:** Teknik Informatika
-- **Fakultas:** Teknologi Informasi, Universitas Budi Luhur
-- **Semester:** Ganjil 2026/2027
+---
 
-## Daftar Tugas
+## Peta Perkuliahan (Pertemuan 01 – 13)
 
-| Pertemuan | Topik | Folder |
-|-----------|-------|--------|
-| 01 | Pengenalan Java Web Programming dan Enterprise | `pertemuan-01-catalog-produk/` |
-| 02 | Konsep Frontend dan Backend | `pertemuan-02-konsep-frontend-backend/` |
-| 03 | Pengenalan Spring Framework | `pertemuan-03-spring-framework/` |
-| 04 | Framework ORM (JDBC, JDBC Template, MyBatis, JPA/Hibernate) | `pertemuan-04-framework-orm/` |
-| 05 | Membuat Backend (RESTful API Ambil dan Simpan) | `pertemuan-05-membuat-backend/` |
-| 06 | Membuat Backend Lanjutan (RESTful API Ubah dan Hapus) | `pertemuan-06-membuat-backend-lanjutan/` |
-| 07 | Pengujian Unit/Kode (Unit Testing dengan JUnit 5 & Mockito) | `pertemuan-07-pengujian-unit/` |
-| 09 | Pengenalan Web (HTML, CSS, dan JavaScript) | `pertemuan-09-pengenalan-web/` |
-| 10 | Pengenalan Spring Web dan Thymeleaf | `pertemuan-10-spring-web-thymeleaf/` |
-| 11 | Membuat Frontend (Simpan dan Ambil Data Mahasiswa) | `pertemuan-11-membuat-frontend/` |
-| 12 | Membuat Frontend Master (Ubah dan Hapus Data Mahasiswa) | `pertemuan-12-membuat-frontend-master/` |
-| 13 | Membuat Backend Transaksi (RESTful API KRS) | `pertemuan-13-membuat-backend-transaksi/` |
+```mermaid
+flowchart LR
+    subgraph G1["1 · Fondasi & ORM"]
+        P01["01 · Catalog Produk"] --> P02["02 · Konsep FE & BE"]
+        P02 --> P03["03 · Spring Framework"]
+        P03 --> P04["04 · Framework ORM"]
+    end
 
-## Menjalankan Project
+    subgraph G2["2 · Backend API & Testing"]
+        P05["05 · API Mahasiswa"] --> P06["06 · API CRUD Lengkap"]
+        P06 --> P07["07 · Unit Testing"]
+    end
 
-### Pertemuan 01 — Catalog Produk (JDK 26)
+    subgraph G3["3 · Web & Frontend Master"]
+        P09["09 · HTML, CSS, JS"] --> P10["10 · Spring Web & Thymeleaf"]
+        P10 --> P11["11 · Frontend Simpan & Ambil"]
+        P11 --> P12["12 · Frontend Master CRUD"]
+    end
 
-```bash
-cd pertemuan-01-catalog-produk
-JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home mvn -q clean package
-/Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home/bin/java -cp target/classes com.budiluhur.Application
+    subgraph G4["4 · Transaksi"]
+        P13["13 · API Transaksi KRS"]
+    end
+
+    P04 --> P05
+    P06 --> P11
+    P06 --> P13
+    P07 -.-> P09
 ```
 
-### Pertemuan 03 — Spring Framework (JDK 17)
+---
 
-```bash
-cd pertemuan-03-spring-framework
-mvn clean install
-mvn spring-boot:run
+## Arsitektur Integrasi Frontend ↔ Backend
+
+```mermaid
+flowchart LR
+    Browser["Browser / Postman"]
+    FE["Frontend Spring Boot + Thymeleaf (:8080) — P10, P11, P12"]
+    BE["Backend REST API (:8090) — P05, P06, P13"]
+    DB[("MySQL / H2 Database")]
+
+    Browser -->|"HTTP HTML / Form"| FE
+    Browser -->|"HTTP JSON"| BE
+    FE -->|"RestTemplate (JSON)"| BE
+    BE -->|"Spring Data JPA / Hibernate"| DB
 ```
 
-Akses `http://localhost:9090/hello`.
+---
 
-### Pertemuan 04 — Framework ORM (JDK 17)
+## Skema Relasi Transaksi KRS (Pertemuan 13)
 
-```bash
-cd pertemuan-04-framework-orm
-mvn clean package
-mvn spring-boot:run
+```mermaid
+erDiagram
+    MAHASISWA {
+        string nim PK
+        string nama
+        string alamat
+        string jurusan
+        string jenis_kelamin
+    }
+    DOSEN {
+        string nip PK
+        string nama
+    }
+    MATAKULIAH {
+        string kode_matkul PK
+        string nama
+        int sks
+        string nip_dosen FK
+    }
+    KRS {
+        bigint id PK
+        string nim FK
+        string kode_matkul FK
+        int semester
+        string tahun_akademik
+    }
+
+    DOSEN ||--o{ MATAKULIAH : "mengampu"
+    MAHASISWA ||--o{ KRS : "mengambil"
+    MATAKULIAH ||--o{ KRS : "terdaftar di"
 ```
 
-Akses `http://localhost:9091/users/jpa/1`. Database memakai H2 in-memory, tanpa perlu MySQL. Detail tugas dan hasil uji ada di `pertemuan-04-framework-orm/README.md`.
+---
 
-### Pertemuan 05 — RESTful API Mahasiswa (JDK 17)
+## Daftar Tugas & Quick Run
 
-```bash
-cd pertemuan-05-membuat-backend
+| # | Topik | Stack | Port | Folder |
+|---|-------|-------|------|--------|
+| **01** | Catalog Produk | Java 26, Maven | CLI | [`pertemuan-01-catalog-produk/`](pertemuan-01-catalog-produk/) |
+| **02** | Konsep Frontend & Backend | Dokumen & Verifikasi | — | [`pertemuan-02-konsep-frontend-backend/`](pertemuan-02-konsep-frontend-backend/) |
+| **03** | Pengenalan Spring Framework | Spring Boot, Java 17 | `9090` | [`pertemuan-03-spring-framework/`](pertemuan-03-spring-framework/) |
+| **04** | Framework ORM (JDBC, MyBatis, JPA) | Spring Boot, H2 | `9091` | [`pertemuan-04-framework-orm/`](pertemuan-04-framework-orm/) |
+| **05** | Backend REST API (Ambil & Simpan) | Spring Boot, JPA, MySQL/H2 | `8090` | [`pertemuan-05-membuat-backend/`](pertemuan-05-membuat-backend/) |
+| **06** | Backend CRUD Lengkap (Ubah & Hapus) | Spring Boot, JPA, Postman | `8090` | [`pertemuan-06-membuat-backend-lanjutan/`](pertemuan-06-membuat-backend-lanjutan/) |
+| **07** | Pengujian Unit/Kode | JUnit 5, Mockito | Test | [`pertemuan-07-pengujian-unit/`](pertemuan-07-pengujian-unit/) |
+| **09** | Pengenalan Web | HTML, CSS, JavaScript | `8000` | [`pertemuan-09-pengenalan-web/`](pertemuan-09-pengenalan-web/) |
+| **10** | Spring Web & Thymeleaf | Spring Boot, Thymeleaf | `8080` | [`pertemuan-10-spring-web-thymeleaf/`](pertemuan-10-spring-web-thymeleaf/) |
+| **11** | Frontend Simpan & Ambil Mahasiswa | Thymeleaf, RestTemplate | `8080` | [`pertemuan-11-membuat-frontend/`](pertemuan-11-membuat-frontend/) |
+| **12** | Frontend Master CRUD Mahasiswa | Thymeleaf, RestTemplate | `8080` | [`pertemuan-12-membuat-frontend-master/`](pertemuan-12-membuat-frontend-master/) |
+| **13** | Backend Transaksi KRS | Spring Boot, JPA Relasional | `8090` | [`pertemuan-13-membuat-backend-transaksi/`](pertemuan-13-membuat-backend-transaksi/) |
 
-# Opsi MySQL (set kredensial lewat environment variable)
-export MYSQL_USER=root
-export MYSQL_PASSWORD=password_anda
-export MYSQL_DB=pg191_mahasiswa
-mvn clean package
-mvn spring-boot:run
+---
 
-# Opsi H2 in-memory (tanpa MySQL)
-mvn spring-boot:run -Dspring-boot.run.profiles=h2
-```
-
-Akses `http://localhost:8090/mahasiswa/getAll`. Detail endpoint dan hasil uji ada di `pertemuan-05-membuat-backend/README.md`.
-
-### Pertemuan 06 — RESTful API Mahasiswa Lanjutan / CRUD Lengkap (JDK 17)
-
-```bash
-cd pertemuan-06-membuat-backend-lanjutan
-
-# Opsi MySQL (set kredensial lewat environment variable)
-export MYSQL_USER=root
-export MYSQL_PASSWORD=password_anda
-export MYSQL_DB=pg191_mahasiswa
-mvn clean package
-mvn spring-boot:run
-
-# Opsi H2 in-memory (tanpa MySQL)
-mvn spring-boot:run -Dspring-boot.run.profiles=h2
-```
-
-Akses endpoint CRUD (`GET`, `POST`, `PUT`, `DELETE`) di `http://localhost:8090/mahasiswa/...`. Detail endpoint, koleksi Postman, dan hasil uji ada di `pertemuan-06-membuat-backend-lanjutan/README.md`.
-
-### Pertemuan 07 — Pengujian Unit / Unit Testing (JDK 17)
+## Perintah Menjalankan (Ringkas)
 
 ```bash
-cd pertemuan-07-pengujian-unit
-mvn clean test
-```
-
-Menjalankan seluruh unit test JUnit 5 + Mockito (`PatientControllerTest` dan `PatientServiceTest`). Jawaban lengkap Tugas Mandiri dan hasil uji ada di `pertemuan-07-pengujian-unit/README.md`.
-
-### Pertemuan 09 — Pengenalan Web (HTML, CSS, JavaScript)
-
-```bash
-cd pertemuan-09-pengenalan-web
-python3 -m http.server 8000
-```
-
-Buka `http://localhost:8000/latihan1.html`, `latihan2.html`, `tampilan.html`, `javascript.html`, dan `latihan5.html` di browser (atau buka file `.html` langsung). Detail latihan ada di `pertemuan-09-pengenalan-web/README.md`.
-
-### Pertemuan 10 — Spring Web dan Thymeleaf (JDK 17)
-
-```bash
-cd pertemuan-10-spring-web-thymeleaf
-mvn clean test
-mvn spring-boot:run
-```
-
-Akses `http://localhost:8080/` untuk melihat daftar endpoint (`/hello`, `/profile`, `/welcome/{nama}`, `/matakuliah`, `/dashboard`, `/info`). Detail tugas ada di `pertemuan-10-spring-web-thymeleaf/README.md`.
-
-### Pertemuan 11 — Membuat Frontend Mahasiswa (JDK 17)
-
-Jalankan terlebih dahulu backend API Mahasiswa (Pertemuan 05 atau 06) di `http://localhost:8090`, lalu jalankan frontend:
-
-```bash
-cd pertemuan-11-membuat-frontend
-mvn clean package
-mvn spring-boot:run
-```
-
-Buka `http://localhost:8080/mahasiswa/` (Daftar Mahasiswa) dan `http://localhost:8080/mahasiswa/add` (Input Mahasiswa). Detail tugas dan hasil uji end-to-end ada di `pertemuan-11-membuat-frontend/README.md`.
-
-### Pertemuan 12 — Membuat Frontend Master / Ubah dan Hapus Data (JDK 17)
-
-Jalankan terlebih dahulu backend API Mahasiswa (Pertemuan 06) di `http://localhost:8090`, lalu jalankan frontend master:
-
-```bash
-cd pertemuan-12-membuat-frontend-master
-mvn clean package
-mvn spring-boot:run
-```
-
-Buka `http://localhost:8080/mahasiswa/` untuk melihat Daftar Mahasiswa lengkap dengan Detail berdasarkan NIM (`/mahasiswa/detail`), Edit (`/mahasiswa/update`), dan Hapus dengan modal konfirmasi (`/mahasiswa/delete`), serta contoh materi Master Patient di `/patient/`. Detail tugas ada di `pertemuan-12-membuat-frontend-master/README.md`.
-
-### Pertemuan 13 — Membuat Backend Transaksi / RESTful API KRS (JDK 17)
-
-```bash
-cd pertemuan-13-membuat-backend-transaksi
-
-# Opsi H2 in-memory (tanpa MySQL, data master otomatis terisi)
-mvn clean package
+# Backend API (P05 / P06 / P13) — port 8090 (H2 tanpa MySQL)
+cd pertemuan-06-membuat-backend-lanjutan   # atau pertemuan-05 / pertemuan-13
 mvn spring-boot:run -Dspring-boot.run.profiles=h2
 
-# Opsi MySQL lokal
-# export MYSQL_USER=root MYSQL_PASSWORD=password_anda MYSQL_DB=pg191_krs
-# mvn spring-boot:run
+# Frontend Thymeleaf (P10 / P11 / P12) — port 8080
+cd pertemuan-12-membuat-frontend-master    # atau pertemuan-10 / pertemuan-11
+mvn spring-boot:run
+
+# Unit Test (P07)
+cd pertemuan-07-pengujian-unit && mvn clean test
+
+# Web Statis (P09) — port 8000
+cd pertemuan-09-pengenalan-web && python3 -m http.server 8000
 ```
 
-Akses endpoint CRUD transaksi KRS (`GET`, `POST`, `PUT`, `DELETE`) di `http://localhost:8090/krs/...`. Koleksi Postman siap impor dan hasil uji lengkap ada di `pertemuan-13-membuat-backend-transaksi/README.md`.
-
-## Catatan
-
-- Folder `target/` dan artefak build lain tidak di-commit (lihat `.gitignore`).
-- Setiap pertemuan baru ditambahkan sebagai folder `pertemuan-XX-<topik>/`.
+> Detail endpoint, kredensial MySQL via environment variable, koleksi Postman, dan hasil uji tersedia pada `README.md` masing-masing folder pertemuan.
