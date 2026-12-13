@@ -18,12 +18,12 @@ Repository tugas mata kuliah **Pemrograman Java Web dan Enterprise (PG191, 3 SKS
 | 04 | Framework ORM (JDBC, JDBC Template, MyBatis, JPA/Hibernate) | `pertemuan-04-framework-orm/` |
 | 05 | Membuat Backend (RESTful API Ambil dan Simpan) | `pertemuan-05-membuat-backend/` |
 | 06 | Membuat Backend Lanjutan (RESTful API Ubah dan Hapus) | `pertemuan-06-membuat-backend-lanjutan/` |
+| 07 | Pengujian Unit/Kode (Unit Testing dengan JUnit 5 & Mockito) | `pertemuan-07-pengujian-unit/` |
 | 09 | Pengenalan Web (HTML, CSS, dan JavaScript) | `pertemuan-09-pengenalan-web/` |
 | 10 | Pengenalan Spring Web dan Thymeleaf | `pertemuan-10-spring-web-thymeleaf/` |
 | 11 | Membuat Frontend (Simpan dan Ambil Data Mahasiswa) | `pertemuan-11-membuat-frontend/` |
 | 12 | Membuat Frontend Master (Ubah dan Hapus Data Mahasiswa) | `pertemuan-12-membuat-frontend-master/` |
 | 13 | Membuat Backend Transaksi (RESTful API KRS) | `pertemuan-13-membuat-backend-transaksi/` |
-| 07 | Pengujian Unit/Kode (Unit Testing dengan JUnit 5 & Mockito) | `pertemuan-07-pengujian-unit/` |
 
 ## Menjalankan Project
 
@@ -91,6 +91,15 @@ mvn spring-boot:run -Dspring-boot.run.profiles=h2
 
 Akses endpoint CRUD (`GET`, `POST`, `PUT`, `DELETE`) di `http://localhost:8090/mahasiswa/...`. Detail endpoint, koleksi Postman, dan hasil uji ada di `pertemuan-06-membuat-backend-lanjutan/README.md`.
 
+### Pertemuan 07 — Pengujian Unit / Unit Testing (JDK 17)
+
+```bash
+cd pertemuan-07-pengujian-unit
+mvn clean test
+```
+
+Menjalankan seluruh unit test JUnit 5 + Mockito (`PatientControllerTest` dan `PatientServiceTest`). Jawaban lengkap Tugas Mandiri dan hasil uji ada di `pertemuan-07-pengujian-unit/README.md`.
+
 ### Pertemuan 09 — Pengenalan Web (HTML, CSS, JavaScript)
 
 ```bash
@@ -149,15 +158,6 @@ mvn spring-boot:run -Dspring-boot.run.profiles=h2
 ```
 
 Akses endpoint CRUD transaksi KRS (`GET`, `POST`, `PUT`, `DELETE`) di `http://localhost:8090/krs/...`. Koleksi Postman siap impor dan hasil uji lengkap ada di `pertemuan-13-membuat-backend-transaksi/README.md`.
-
-### Pertemuan 07 — Pengujian Unit / Unit Testing (JDK 17)
-
-```bash
-cd pertemuan-07-pengujian-unit
-mvn clean test
-```
-
-Menjalankan seluruh unit test JUnit 5 + Mockito (`PatientControllerTest` dan `PatientServiceTest`). Jawaban lengkap Tugas Mandiri dan hasil uji ada di `pertemuan-07-pengujian-unit/README.md`.
 
 ## Catatan
 
