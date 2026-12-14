@@ -1,0 +1,552 @@
+{
+  "info": {
+    "name": "FamilyMart UTS - CRUD API",
+    "_postman_id": "b1a2c3d4-0000-4000-8000-000000000001",
+    "description": "Collection untuk UTS Pemrograman Java Web dan Enterprise. Jalankan aplikasi di http://localhost:8080 terlebih dahulu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "produkId",
+      "value": "1"
+    },
+    {
+      "key": "pelangganId",
+      "value": "1"
+    },
+    {
+      "key": "karyawanId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Produk",
+      "item": [
+        {
+          "name": "Produk - Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Teh Botol\",\n  \"kategori\": \"Minuman\",\n  \"harga\": 5000,\n  \"stok\": 100,\n  \"deskripsi\": \"Teh botol kemasan 350ml\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produk/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "add"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Simpan id hasil Add ke variabel agar GetById/Update/Delete otomatis memakai id yang benar",
+                  "try {",
+                  "    const res = pm.response.json();",
+                  "    if (res && res.status && res.status.responseCode === \"200\" && res.data && res.data.id !== undefined) {",
+                  "        pm.collectionVariables.set(\"produkId\", res.data.id);",
+                  "        console.log(\"id produk tersimpan:\", res.data.id);",
+                  "    }",
+                  "} catch (e) {",
+                  "    console.log(\"Bukan respons JSON / bukan Add sukses, id tidak diubah\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Produk - GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produk/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Produk - GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produk/getById/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "getById",
+                "{{produkId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Produk - Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Teh Botol Sosro\",\n  \"kategori\": \"Minuman\",\n  \"harga\": 6000,\n  \"stok\": 80,\n  \"deskripsi\": \"Teh botol kemasan 450ml\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produk/update/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "update",
+                "{{produkId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Produk - DeleteById",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produk/deleteById/{{produkId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "deleteById",
+                "{{produkId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pelanggan",
+      "item": [
+        {
+          "name": "Pelanggan - Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi\",\n  \"noHp\": \"08123456789\",\n  \"alamat\": \"Jakarta Selatan\",\n  \"email\": \"budi@example.com\",\n  \"tanggalDaftar\": \"2026-11-28\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pelanggan/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pelanggan",
+                "add"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Simpan id hasil Add ke variabel agar GetById/Update/Delete otomatis memakai id yang benar",
+                  "try {",
+                  "    const res = pm.response.json();",
+                  "    if (res && res.status && res.status.responseCode === \"200\" && res.data && res.data.id !== undefined) {",
+                  "        pm.collectionVariables.set(\"pelangganId\", res.data.id);",
+                  "        console.log(\"id pelanggan tersimpan:\", res.data.id);",
+                  "    }",
+                  "} catch (e) {",
+                  "    console.log(\"Bukan respons JSON / bukan Add sukses, id tidak diubah\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pelanggan - GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pelanggan/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pelanggan",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pelanggan - GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pelanggan/getById/{{pelangganId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pelanggan",
+                "getById",
+                "{{pelangganId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pelanggan - Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso\",\n  \"noHp\": \"08123456789\",\n  \"alamat\": \"Jakarta Pusat\",\n  \"email\": \"budi.santoso@example.com\",\n  \"tanggalDaftar\": \"2026-11-28\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pelanggan/update/{{pelangganId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pelanggan",
+                "update",
+                "{{pelangganId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pelanggan - DeleteById",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pelanggan/deleteById/{{pelangganId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pelanggan",
+                "deleteById",
+                "{{pelangganId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Karyawan",
+      "item": [
+        {
+          "name": "Karyawan - Add",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Siti\",\n  \"jabatan\": \"Kasir\",\n  \"noHp\": \"08987654321\",\n  \"gaji\": 4500000,\n  \"tanggalMasuk\": \"2024-01-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/karyawan/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "karyawan",
+                "add"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Simpan id hasil Add ke variabel agar GetById/Update/Delete otomatis memakai id yang benar",
+                  "try {",
+                  "    const res = pm.response.json();",
+                  "    if (res && res.status && res.status.responseCode === \"200\" && res.data && res.data.id !== undefined) {",
+                  "        pm.collectionVariables.set(\"karyawanId\", res.data.id);",
+                  "        console.log(\"id karyawan tersimpan:\", res.data.id);",
+                  "    }",
+                  "} catch (e) {",
+                  "    console.log(\"Bukan respons JSON / bukan Add sukses, id tidak diubah\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Karyawan - GetAll",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/karyawan/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "karyawan",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karyawan - GetById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/karyawan/getById/{{karyawanId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "karyawan",
+                "getById",
+                "{{karyawanId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karyawan - Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Siti Aminah\",\n  \"jabatan\": \"Supervisor\",\n  \"noHp\": \"08987654321\",\n  \"gaji\": 6000000,\n  \"tanggalMasuk\": \"2024-01-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/karyawan/update/{{karyawanId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "karyawan",
+                "update",
+                "{{karyawanId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karyawan - DeleteById",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/karyawan/deleteById/{{karyawanId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "karyawan",
+                "deleteById",
+                "{{karyawanId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kasus Error (harus 400)",
+      "item": [
+        {
+          "name": "Produk - GetById tidak ada (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produk/getById/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "getById",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Produk - Add harga 0 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Roti\",\n  \"kategori\": \"Roti\",\n  \"harga\": 0,\n  \"stok\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produk/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produk",
+                "add"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pelanggan - Add nama kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"\",\n  \"noHp\": \"08123456789\",\n  \"alamat\": \"Bandung\",\n  \"tanggalDaftar\": \"2026-11-28\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pelanggan/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pelanggan",
+                "add"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Karyawan - Add gaji 0 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Andi\",\n  \"jabatan\": \"Pramuniaga\",\n  \"noHp\": \"08111222333\",\n  \"gaji\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/karyawan/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "karyawan",
+                "add"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

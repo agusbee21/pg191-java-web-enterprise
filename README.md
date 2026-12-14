@@ -16,9 +16,10 @@ flowchart LR
         P03 --> P04["04 · Framework ORM"]
     end
 
-    subgraph G2["2 · Backend API & Testing"]
+    subgraph G2["2 · Backend API, Testing & UTS"]
         P05["05 · API Mahasiswa"] --> P06["06 · API CRUD Lengkap"]
         P06 --> P07["07 · Unit Testing"]
+        P07 --> P08["08 · UTS FamilyMart API"]
     end
 
     subgraph G3["3 · Web & Frontend Master"]
@@ -34,7 +35,7 @@ flowchart LR
     P04 --> P05
     P06 --> P11
     P06 --> P13
-    P07 -.-> P09
+    P08 -.-> P09
 ```
 
 ---
@@ -103,6 +104,7 @@ erDiagram
 | **05** | Backend REST API (Ambil & Simpan) | Spring Boot, JPA, MySQL/H2 | `8090` | [`pertemuan-05-membuat-backend/`](pertemuan-05-membuat-backend/) |
 | **06** | Backend CRUD Lengkap (Ubah & Hapus) | Spring Boot, JPA, Postman | `8090` | [`pertemuan-06-membuat-backend-lanjutan/`](pertemuan-06-membuat-backend-lanjutan/) |
 | **07** | Pengujian Unit/Kode | JUnit 5, Mockito | Test | [`pertemuan-07-pengujian-unit/`](pertemuan-07-pengujian-unit/) |
+| **08** | **UTS — Backend API FamilyMart** | Spring Boot 4.2, JPA, MySQL/H2, JUnit 5 | `8080` | [`pertemuan-08-uts-familymart/`](pertemuan-08-uts-familymart/) |
 | **09** | Pengenalan Web | HTML, CSS, JavaScript | `8000` | [`pertemuan-09-pengenalan-web/`](pertemuan-09-pengenalan-web/) |
 | **10** | Spring Web & Thymeleaf | Spring Boot, Thymeleaf | `8080` | [`pertemuan-10-spring-web-thymeleaf/`](pertemuan-10-spring-web-thymeleaf/) |
 | **11** | Frontend Simpan & Ambil Mahasiswa | Thymeleaf, RestTemplate | `8080` | [`pertemuan-11-membuat-frontend/`](pertemuan-11-membuat-frontend/) |
@@ -124,6 +126,11 @@ mvn spring-boot:run
 
 # Unit Test (P07)
 cd pertemuan-07-pengujian-unit && mvn clean test
+
+# UTS FamilyMart API (P08) — port 8080 & Unit Test (H2 tanpa MySQL)
+cd pertemuan-08-uts-familymart
+./mvnw test
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 
 # Web Statis (P09) — port 8000
 cd pertemuan-09-pengenalan-web && python3 -m http.server 8000
